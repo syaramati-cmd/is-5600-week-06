@@ -1,38 +1,28 @@
-import { useParams } from 'react-router-dom';
+import React from 'react';
+import { useParams, Link } from 'react-router-dom';
 
-export default function SingleView({data}) {
-  // get the id from the url using useParams
+export default function SingleView({ data }) {
   const { id } = useParams();
-  
-  // get the product from the data using the id
-  const product = data.find(product => product.id === id);
+  const product = data.find((p) => String(p.id) === id);
 
-  const { user } = product;
-
-  const title = product.description ?? product.alt_description;
-  const style = {
-    backgroundImage: `url(${product.urls["regular"]})`
-  }
+  if (!product) return (
+    <div className="mw7 center pa3">
+      <p>Product not found.</p>
+      <Link to="/" className="link blue">Back to products</Link>
+    </div>
+  );
 
   return (
-    <article class="bg-white center mw7 ba b--black-10 mv4">
-      <div class="pv2 ph3">
-        <div class="flex items-center">
-          <img src={user.profile_image["medium"]} class="br-100 h3 w3 dib" alt={user.instagram_username} />
-          <h1 class="ml3 f4">{user.first_name} {user.last_name}</h1>
-        </div>
+    <div className="mw7 center pa3 ba br2 mv4 bg-white">
+      <h2 className="f3 mb2">{product.title || 'No Title'}</h2>
+      <p className="f5 mb2">${product.price !== undefined ? product.price.toFixed(2) : 'N/A'}</p>
+      <p className="mb2">{product.description || 'No Description'}</p>
+      <div className="mb3">
+        {product.tags && product.tags.map((t) => (
+          <span key={t} className="f7 pa1 ba mr1 br1">{t}</span>
+        ))}
       </div>
-      <div class="aspect-ratio aspect-ratio--4x3">
-        <div class="aspect-ratio--object cover" style={style}></div>
-      </div>
-      <div class="pa3 flex justify-between">
-        <div class="mw6">
-          <h1 class="f6 ttu tracked">Product ID: {id}</h1>
-          <a href={`/products/${id}`} class="link dim lh-title">{title}</a>
-        </div>
-        <div class="gray db pv2">&hearts;<span>{product.likes}</span></div>
-      </div>
-    </article>
-
-  )
+      <Link to="/" className="link blue">← Back to Products</Link>
+    </div>
+  );
 }
