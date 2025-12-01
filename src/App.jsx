@@ -1,9 +1,16 @@
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import CardList from './components/CardList';
+import SingleView from './components/SingleView';
 import productData from './data/full-products';
 
 function App() {
   return (
     <div className="App">
-      <h1>Hello There.</h1>
+      <Routes>
+        <Route path="/" element={<CardList data={productData} />} />
+        <Route path="/product/:id" element={<SingleView data={productData} />} />
+      </Routes>
     </div>
   );
 }
